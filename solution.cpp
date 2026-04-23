@@ -20,6 +20,15 @@ TreeNode* insert(TreeNode* root, int val) {
     return root;
 }
 
+void deleteTree(TreeNode* root) {
+    if (root == nullptr) {
+        return;
+    }
+    deleteTree(root->left);
+    deleteTree(root->right);
+    delete root;
+}
+
 int result = -1;
 int count = 0;
 
@@ -57,6 +66,8 @@ int main() {
     reverseInOrder(root, k);
     
     cout << result << endl;
+    
+    deleteTree(root);
     
     return 0;
 }
